@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indian Resume Builder</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  margin: 0;
+  padding: 10px;
+}
+.container {
+  max-width: 900px;
+  margin: auto;
+  background: #fff;
+  padding: 20px;
+}
+h1 {
+  text-align: center;
+}
+label {
+  font-weight: bold;
+}
+input, textarea {
+  width: 100%;
+  padding: 8px;
+  margin: 6px 0 12px;
+}
+button {
+  padding: 10px 15px;
+  background: #000;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+}
+.resume {
+  margin-top: 30px;
+  border-top: 2px solid #000;
+  padding-top: 20px;
+}
+.resume h2 {
+  margin-bottom: 5px;
+}
+.section {
+  margin-bottom: 15px;
+}
+.print-btn {
+  margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>Indian Resume Builder</h1>
+
+<label>Full Name</label>
+<input id="name">
+
+<label>Phone Number</label>
+<input id="phone">
+
+<label>Email</label>
+<input id="email">
+
+<label>City</label>
+<input id="city">
+
+<label>Career Objective</label>
+<textarea id="objective"></textarea>
+
+<label>Education (Example: B.Sc Computer Science – XYZ College – 2024)</label>
+<textarea id="education"></textarea>
+
+<label>Skills (comma separated)</label>
+<input id="skills">
+
+<label>Experience (Optional)</label>
+<textarea id="experience"></textarea>
+
+<label>Projects (Optional)</label>
+<textarea id="projects"></textarea>
+
+<label>Languages Known</label>
+<input id="languages">
+
+<button onclick="generateResume()">Generate Resume</button>
+
+<div id="resume" class="resume" style="display:none">
+  <h2 id="rName"></h2>
+  <p id="rContact"></p>
+
+  <div class="section">
+    <strong>Career Objective</strong>
+    <p id="rObjective"></p>
+  </div>
+
+  <div class="section">
+    <strong>Education</strong>
+    <p id="rEducation"></p>
+  </div>
+
+  <div class="section">
+    <strong>Skills</strong>
+    <p id="rSkills"></p>
+  </div>
+
+  <div class="section" id="expSection">
+    <strong>Experience</strong>
+    <p id="rExperience"></p>
+  </div>
+
+  <div class="section" id="projSection">
+    <strong>Projects</strong>
+    <p id="rProjects"></p>
+  </div>
+
+  <div class="section">
+    <strong>Languages Known</strong>
+    <p id="rLanguages"></p>
+  </div>
+
+  <div class="section">
+    <strong>Declaration</strong>
+    <p>I hereby declare that the above information is true to the best of my knowledge.</p>
+  </div>
+
+  <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+</div>
+
+</div>
+
+<script>
+function generateResume() {
+  document.getElementById("resume").style.display = "block";
+
+  rName.innerText = name.value;
+  rContact.innerText = phone.value + " | " + email.value + " | " + city.value;
+  rObjective.innerText = objective.value;
+  rEducation.innerText = education.value;
+  rSkills.innerText = skills.value;
+  rLanguages.innerText = languages.value;
+
+  if (experience.value.trim() !== "") {
+    expSection.style.display = "block";
+    rExperience.innerText = experience.value;
+  } else {
+    expSection.style.display = "none";
+  }
+
+  if (projects.value.trim() !== "") {
+    projSection.style.display = "block";
+    rProjects.innerText = projects.value;
+  } else {
+    projSection.style.display = "none";
+  }
+}
+</script>
+
+</body>
+</html>
